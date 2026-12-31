@@ -82,16 +82,29 @@ The back seat of the **FS-41 Eclipse** by Aryx has them too, if you have that mo
 
 ## Install
 
-**Everyone who wants to fly in a crew needs the same version, and so does the host.**
+**Everyone who wants to fly in a crew needs the mod in the same version, and so does the host.**
 
-1. Install [BepInEx 5](https://github.com/BepInEx/BepInEx/releases) (Windows x64) in the game's folder, and start the game once.
-2. Download `Backseater.zip` from the [latest release](../../releases/latest) and unzip it. You get a folder called `Backseater`.
-3. Put that folder into `BepInEx\plugins`.
-4. Start the game and press **F5**. The crew window should open.
+**First, find your game folder:** in Steam, right-click Nuclear Option, then **Manage** > **Browse local files**. The folder with `NuclearOption.exe` in it is the one you need. Close the game before you start.
 
-Take out any other crew mod first. Only one can run at a time, and Backseater switches itself off when it finds another. With a second voice mod, everybody may be heard twice.
+**1. BepInEx (only once, it loads the mods)**
+1. Download `BepInEx_win_x64_5.4.23.6.zip` from [this page](https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.6). It's under **Assets**.
+2. Open the zip and drag everything in it into the game folder. The folder `BepInEx` and the file `winhttp.dll` have to be right next to `NuclearOption.exe`.
+3. Start the game, wait for the main menu, and close it again. That creates the folder `BepInEx\plugins`.
+
+**2. Backseater**
+1. Download `Backseater.zip` from the [latest release](../../releases/latest).
+2. Right-click it and choose **Extract All**. You get a folder called `Backseater`.
+3. Put that folder into `BepInEx\plugins`. In the end it has to look like this: `BepInEx\plugins\Backseater\Backseater.dll`
+4. Start the game, go into a mission and press **F5**. If the crew window opens, you're done.
+
+**To update,** close the game, delete the old `Backseater` folder and put in the new one. Your settings stay.
 
 **To remove it,** delete `BepInEx\plugins\Backseater`. It doesn't change any of the game's files.
+
+**Nothing happens when you press F5?**
+- Check that it isn't a folder inside a folder, like `plugins\Backseater\Backseater\Backseater.dll`.
+- There's no file `BepInEx\LogOutput.log`? Then BepInEx isn't running, and `winhttp.dll` is probably in the wrong place.
+- Take out any other crew mod. Only one can run at a time, and Backseater switches itself off when it finds another. With a second voice mod, everybody may be heard twice.
 
 ## Your first flight
 
