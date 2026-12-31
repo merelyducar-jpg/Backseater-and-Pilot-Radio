@@ -91,7 +91,7 @@ The back seat of the **FS-41 Eclipse** by Aryx has them too, if you have that mo
 3. Click **Install**. The manager can set up BepInEx for you too.
 4. Start the game, go into a mission and press **F5**. If the crew window opens, you're done.
 
-Did you put the mod in by hand before? Close the game and delete the old `Backseater` folder in `BepInEx\plugins` first. Your settings stay.
+Did you put the mod in by hand before? Close the game and delete the old `Backseater` folder in `BepInEx\plugins` first. Your settings will stay!
 
 ### By hand
 
