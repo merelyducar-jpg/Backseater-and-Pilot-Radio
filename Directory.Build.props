@@ -1,0 +1,10 @@
+<Project>
+  <!-- The game folder is only read from, for references. Nothing in this project writes to it. -->
+  <PropertyGroup>
+    <GamePath Condition="'$(GamePath)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Nuclear Option</GamePath>
+    <GameManaged>$(GamePath)\NuclearOption_Data\Managed</GameManaged>
+    <!-- The mod's name for its file and folder. The other place is src/Mod/Crew/Mod.cs. -->
+    <ModName>Backseater</ModName>
+    <ModVersion>1.0.0</ModVersion>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>$(ModName)</AssemblyName>
+    <RootNamespace>CrewCore</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Version>$(ModVersion)</Version>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <DebugType>embedded</DebugType>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <!-- Nothing about the Git folder goes into the file, so the same source gives the same file anywhere. -->
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <!-- Unity ships its own copies of some system assemblies. -->
+    <MSBuildWarningsAsMessages>$(MSBuildWarningsAsMessages);MSB3277</MSBuildWarningsAsMessages>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\art\lettering\glyphs.png" LogicalName="glyphs.png" />
+    <EmbeddedResource Include="..\..\art\lettering\symbols.png" LogicalName="symbols.png" />
+    <!-- The radio on the screen: our own model. -->
+    <EmbeddedResource Include="..\..\art\radio\layout.txt;..\..\art\radio\radio.png;..\..\art\radio\panel.png;..\..\art\radio\knob.png" LogicalName="PilotRadio.menu.%(Filename)%(Extension)" />
+    <!-- The monitors and arms, packed from the models. -->
+    <EmbeddedResource Include="..\..\art\EW25-D14-r2.arm;..\..\art\TP1-*.arm;..\..\art\WP1-*.arm;..\..\art\TGT-S1-*.arm" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="BepInEx.Core" Version="5.4.21" IncludeAssets="compile" PrivateAssets="all" />
+    <PackageReference Include="HarmonyX" Version="2.9.0" IncludeAssets="compile" PrivateAssets="all" />
+  </ItemGroup>
+  <!-- Compiled against the installed game, so a renamed member fails the build instead of the flight. -->
+  <ItemGroup>
+    <Reference Include="$(GameManaged)\Assembly-CSharp.dll;$(GameManaged)\Mirage.dll;$(GameManaged)\Mirage.SocketLayer.dll;$(GameManaged)\Rewired_Core.dll;$(GameManaged)\UniTask.dll" Private="false" />
+    <Reference Include="$(GameManaged)\UnityEngine.dll;$(GameManaged)\UnityEngine.CoreModule.dll;$(GameManaged)\UnityEngine.IMGUIModule.dll;$(GameManaged)\UnityEngine.InputLegacyModule.dll" Private="false" />
+    <Reference Include="$(GameManaged)\UnityEngine.PhysicsModule.dll;$(GameManaged)\UnityEngine.UI.dll;$(GameManaged)\UnityEngine.UIModule.dll;$(GameManaged)\UnityEngine.AudioModule.dll;$(GameManaged)\UnityEngine.ImageConversionModule.dll" Private="false" />
+    <Reference Include="$(GameManaged)\Unity.TextMeshPro.dll;$(GameManaged)\UnityEngine.TextRenderingModule.dll;$(GameManaged)\UnityEngine.TextCoreFontEngineModule.dll" Private="false" />
+    <Reference Include="$(GameManaged)\Unity.RenderPipelines.Core.Runtime.dll;$(GameManaged)\Unity.RenderPipelines.Universal.Runtime.dll" Private="false" />
+  </ItemGroup>
+  <Target Name="CheckGame" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(GameManaged)\Assembly-CSharp.dll')" Text="Game not found at $(GamePath). Pass -p:GamePath=..." />
+  </Target>
+</Project>
