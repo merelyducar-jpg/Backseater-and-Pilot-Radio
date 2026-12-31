@@ -21,7 +21,7 @@ namespace CrewCore
     [BepInIncompatibility(Before)]
     internal sealed class Mod : BaseUnityPlugin
     {
-        public const string Name = "Backseater", Id = "Backseater", Version = "1.0.0";
+        public const string Name = "Backseater", Id = "Backseater", Version = "1.0.1";
 
         /// <summary>Its id while it was only tested among friends. The settings were named after it, and two versions at once would do everything twice.</summary>
         private const string Before = "local.nuclearoption.backseater";

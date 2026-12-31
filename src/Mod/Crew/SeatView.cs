@@ -468,6 +468,7 @@ namespace CrewCore
             });
             _laser = null;
             Quietly("the HUD's figures", DropFigures);
+            var had = new List<Unit>(Targets);
             Targets.Clear();
             if (aircraft != null)
                 Quietly("old markers", () => Mod.Run(DropMarkersSoon(aircraft)));
@@ -490,6 +491,7 @@ namespace CrewCore
                     });
                 Quietly("the flight HUD", () => FlightHud.EnableCanvas(false));
             }
+            Quietly("the marks on the map", () => Unmark(had, hud));
             CameraStateManager view = SceneSingleton<CameraStateManager>.i;
             Quietly("the blackout", Strain.Leave);
             // Somebody who is picking an aircraft of their own right now goes on with that.
@@ -523,18 +525,20 @@ namespace CrewCore
             PhysicalHUDAppManager solid = SceneSingleton<PhysicalHUDAppManager>.i;
             PhysicalHUDCenter center = SceneSingleton<PhysicalHUDCenter>.i;
             AircraftParameters parameters = aircraft.GetAircraftParameters();
-            if (solid == null && _solid == null && center != null && parameters != null && parameters.physicalHUDExtras != null)
+            HUDModeManager mode = SceneSingleton<HUDModeManager>.i;
+            // With the flat HUD the solid figures sleep. One that never wakes up wouldn't let go of the aircraft either when it's thrown away.
+            bool flat = mode != null && !mode.IsPhysical3D;
+            if (!flat && solid == null && _solid == null && center != null && parameters != null && parameters.physicalHUDExtras != null)
             {
                 _solid = UnityEngine.Object.Instantiate(parameters.physicalHUDExtras, center.GetHUDCenter());
                 solid = _solid.GetComponent<PhysicalHUDAppManager>();
             }
             // It has started without an aircraft, or with the last one. Once for each is enough, whatever it says after that.
-            if (solid != null && solid.Aircraft != aircraft && !ReferenceEquals(solid, _begun))
+            if (!flat && solid != null && solid.Aircraft != aircraft && !ReferenceEquals(solid, _begun))
             {
                 _begun = solid;
                 solid.Initialize(aircraft);
             }
-            HUDModeManager mode = SceneSingleton<HUDModeManager>.i;
             string told = $"{(_figures == null ? "none" : "there")}, solid {(solid == null ? "none" : $"{(solid.Apps == null ? 0 : solid.Apps.Length)}{(_solid == null ? "" : ", added here")}{(solid.gameObject.activeInHierarchy ? "" : ", off")}")}, drawn as {(mode == null ? "?" : mode.CurrentMode.ToString())}";
             if (told == _toldFigures)
                 return;
@@ -547,7 +551,13 @@ namespace CrewCore
             PhysicalHUDAppManager solid = SceneSingleton<PhysicalHUDAppManager>.i;
             // Those that came with ours go with them. Somebody who has an aircraft of their own by now keeps theirs.
             if (solid != null && Game.Own == null)
+            {
+                // A figure that still listens to the aircraft after it's gone fails there with every step of the game.
+                foreach (PhysicalHUDApp figure in solid.Apps ?? Array.Empty<PhysicalHUDApp>())
+                    if (figure != null && AccessTools.DeclaredMethod(figure.GetType(), "Unsubscribe") is MethodInfo off)
+                        Quietly("a figure of the HUD", () => off.Invoke(figure, null));
                 UnityEngine.Object.Destroy(solid.gameObject);
+            }
             foreach (GameObject? one in new[] { _figures, _solid })
                 if (one != null)
                     UnityEngine.Object.Destroy(one);
@@ -580,6 +590,20 @@ namespace CrewCore
                     foreach (Delegate one in all.GetInvocationList())
                         if (one.Target is HUDUnitMarker marker && marker.image == null)
                             of.GetEvent(name, Any).GetRemoveMethod(true).Invoke(aircraft, new object[] { one });
+        }
+
+        /// <summary>
+        /// The big map keeps its own marks for what's locked, and only takes them off one by one. Without this, the last seat's would stay on it. What
+        /// an aircraft of this player's own has locked by now keeps its mark.
+        /// </summary>
+        private static void Unmark(List<Unit> had, CombatHUD? hud)
+        {
+            DynamicMap map = SceneSingleton<DynamicMap>.i;
+            if (map == null)
+                return;
+            foreach (Unit unit in had)
+                if (unit != null && (hud == null || !HudTargets(hud).Contains(unit)))
+                    map.DeselectIcon(unit);
         }
 
         private static IEnumerator DropMarkersSoon(Aircraft aircraft)

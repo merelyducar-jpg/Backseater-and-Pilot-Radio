@@ -5,6 +5,6 @@
     <GameManaged>$(GamePath)\NuclearOption_Data\Managed</GameManaged>
     <!-- The mod's name for its file and folder. The other place is src/Mod/Crew/Mod.cs. -->
     <ModName>Backseater</ModName>
-    <ModVersion>1.0.0</ModVersion>
+    <ModVersion>1.0.1</ModVersion>
   </PropertyGroup>
 </Project>

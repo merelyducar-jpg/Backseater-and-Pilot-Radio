@@ -1,6 +1,6 @@
 # Backseater & Pilot Radio: all features
 
-For version 1.0.0 and game version 0.35.4. The [front page](README.md) has the short version, the keys and how to install it.
+For version 1.0.1 and game version 0.35.4. The [front page](README.md) has the short version, the keys and how to install it.
 
 - [Flying as a crew](#flying-as-a-crew)
 - [What the host switches on](#what-the-host-switches-on)

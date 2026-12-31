@@ -34,7 +34,9 @@ namespace CrewCore
                 yield break;
             PilotDismounted? nearest = null;
             foreach (PilotDismounted one in Object.FindObjectsByType<PilotDismounted>(FindObjectsSortMode.None))
-                if (nearest == null || (one.transform.position - from).sqrMagnitude < (nearest.transform.position - from).sqrMagnitude)
+                // Never somebody who's dead already. The game's camera hangs on whatever it follows, and lets go when that dies. Tied to somebody after
+                // that, it would be cleared away together with them a minute later, and the game has no other.
+                if (!one.disabled && (nearest == null || (one.transform.position - from).sqrMagnitude < (nearest.transform.position - from).sqrMagnitude))
                     nearest = one;
             if (nearest == null || (nearest.transform.position - from).magnitude > 1500f)
                 yield break;
