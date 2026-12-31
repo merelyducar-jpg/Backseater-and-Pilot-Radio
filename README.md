@@ -108,7 +108,7 @@ Did you put the mod in by hand before? Close the game and delete the old `Backse
 3. Put that folder into `BepInEx\plugins`. In the end it has to look like this: `BepInEx\plugins\Backseater\Backseater.dll`
 4. Start the game, go into a mission and press **F5**. If the crew window opens, you're done.
 
-**To update,** close the game, delete the old `Backseater` folder and put in the new one. Your settings stay.
+**To update,** close the game, delete the old `Backseater` folder and put in the new one. Your settings will stay!
 
 **To remove it,** delete `BepInEx\plugins\Backseater`. It doesn't change any of the game's files.
 
