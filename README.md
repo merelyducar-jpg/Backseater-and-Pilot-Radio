@@ -84,6 +84,17 @@ The back seat of the **FS-41 Eclipse** by Aryx has them too, if you have that mo
 
 **Everyone who wants to fly in a crew needs the mod in the same version, and so does the host.**
 
+### The easy way: with the mod manager
+
+1. Get [NOMM](https://github.com/Combat787/NOMM), the Nuclear Option Mod Manager. On its [latest release](https://github.com/Combat787/NOMM/releases/latest), take the file that ends in `win-x64.msi`, or `win-x64-portable.exe` if you don't want to install anything.
+2. Open it and search for **Backseater**.
+3. Click **Install**. The manager can set up BepInEx for you too.
+4. Start the game, go into a mission and press **F5**. If the crew window opens, you're done.
+
+Did you put the mod in by hand before? Close the game and delete the old `Backseater` folder in `BepInEx\plugins` first. Your settings stay.
+
+### By hand
+
 **First, find your game folder:** in Steam, right-click Nuclear Option, then **Manage** > **Browse local files**. The folder with `NuclearOption.exe` in it is the one you need. Close the game before you start.
 
 **1. BepInEx (only once, it loads the mods)**
