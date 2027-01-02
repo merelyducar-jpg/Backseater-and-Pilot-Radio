@@ -10,6 +10,8 @@ Directed by me, but vibe coded with Claude. I have no idea how to code and I am 
 
 > **First public version,** for game version 0.35.4. Expect rough edges and expect a whole lot of stuff to break when an update gets pushed. This mod changes a lot of things and goes deep into code, so it is fragile. See [Limits, bugs, issues, etc.](#limits-bugs-issues-etc).
 
+**In the works:** full cockpits for every crew seat, and pings on the map. [Have a look](#whats-next).
+
 ## Why would I even want to fly together?
 
 Well, if you are like me, it's hard to do two things at once. The pilot, obviously, has to do everything and in some of these planes, there are other seats that are just empty. So why not bring a friend? With Backseater:
@@ -60,6 +62,36 @@ In a jet, you can turn on a helmet sound: engines, wind and guns get muffled, wi
 - **Shared G-Force and Stamina:** when the pilot pulls too hard, the whole crew greys out together. Tragic.
 - **Shared supplies:** charge, fuel, ammunition and countermeasures are the same on every PC and constantly kept in sync. **You may notice it flicker up or down, that's just it staying in sync with the pilot.**
 - **Shared targets:** brackets on your HUD show what the others have locked, and if you are the pilot, pressing **O** brings their targets over onto your list.
+
+## What's next
+
+This is what we're working on right now. There are no dates, because I'd just be making them up, and all of it can still change.
+
+### Up first: 1.1.0
+My friends and I are testing this one right now.
+- **Squads!** This is tied into the radio system, but effectively it works like joining an actual squad in something like Hell Let Loose or Squad. You get a radio channel for just your group and a designation that goes in front of your name on the radio, like TACO 2. You can lock the squad so people have to request to join.
+- **Target calls!** WSOs and copilots will be able to press a button to send a notification to the pilot. It gently pulses their HUD and map to let them know you have targets in your sights.
+- **Keybinds!** We are adding a full list of the mod's keys, with the ability to rebind every single one in one menu. So when you land in the game, press **F1** and you can rebind any and all of them. We are also adding an import/export setup, so you can save your keybinds for later if you want, or share them with your friends.
+
+![The keybinds menu on F1: every key of the mod, with buttons to reset, export and import them](images/keybinds.png)
+
+After that comes VR support, so you can use the crew window, the radio and the target marks inside your headset. That one needs some time on a real headset first.
+
+### Later: full cockpits for all 13 crew seats
+Right now, most crew seats get a monitor or two on top of what the game already has there. We're rebuilding every one of them as an actual cockpit, with the screens built into the dashboard, keys you can click, warning lights and your hands on the controls. Where you sit side by side with the pilot, it's one dashboard for both of you.
+
+![The new cockpit for the Mercator's copilot, in flight](images/cockpit-mercator-copilot.png)
+
+![The new cockpit for the Alkyon's WSO, in flight](images/cockpit-alkyon-wso.png)
+
+These are from the game, but we're still working on them, and we will be for a while. They won't be in 1.1.0.
+
+### Also later: pings and marks on the map
+"Over there" doesn't help anybody at 900 km/h. So we're designing marks for the map: ping a spot, or set where to rally, attack, hold or defend, for your squad or for the whole team. The others answer with ROGER, so you know they've seen it.
+
+![An early sketch of the map with marks for a squad, and the list of them next to it](images/map-marks-sketch.png)
+
+This is only a sketch so far. If you have ideas for it, [open an issue](../../issues) and tell me.
 
 ## Which aircraft have multiple crew slots?
 
