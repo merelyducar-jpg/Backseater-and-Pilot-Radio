@@ -87,11 +87,13 @@ After that comes VR support, so you can use the crew window, the radio and the t
 ### Later: full cockpits for all 13 crew seats
 Right now, most crew seats get a monitor or two on top of what the game already has there. We're rebuilding every one of them as an actual cockpit, with the screens built into the dashboard, keys you can click, warning lights and your hands on the controls. Where you sit side by side with the pilot, it's one dashboard for both of you.
 
-![The new cockpit for the Mercator's copilot, in flight](images/cockpit-mercator-copilot.png)
+Same seat, same view. **Before** is what you get with the mod now, **after** is what's coming.
 
-![The new cockpit for the Alkyon's WSO, in flight](images/cockpit-alkyon-wso.png)
+![The Mercator's copilot seat before and after: now there's an extra monitor at the edge, later the screens, keys and switches are built into the dashboard](images/before-after-mercator.jpg)
 
-These are from the game, but we're still working on them, and we will be for a while. They won't be in 1.1.0.
+![The Alkyon's WSO seat before and after: now there's an extra monitor at the edge, later map, target list, keys and two small screens are built into the dashboard](images/before-after-alkyon.jpg)
+
+All of these are from the game, but we're still working on the new ones, and we will be for a while. They won't be in 1.1.0.
 
 ### Also later: pings and marks on the map
 "Over there" doesn't help anybody at 900 km/h. So we're designing marks for the map: ping a spot, or set where to rally, attack, hold or defend, for your squad or for the whole team. The others answer with ROGER, so you know they've seen it.
