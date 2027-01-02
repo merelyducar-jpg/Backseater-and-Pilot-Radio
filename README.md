@@ -96,11 +96,11 @@ Same seat, same view. **Before** is what you get with the mod now, **after** is 
 All of these are from the game, but we're still working on the new ones, and we will be for a while. They won't be in 1.1.0.
 
 ### Also later: pings and marks on the map
-"Over there" doesn't help anybody at 900 km/h. So we're designing marks for the map: ping a spot, or set where to rally, attack, hold or defend, for your squad or for the whole team. The others answer with ROGER, so you know they've seen it.
+"Over there" doesn't help anybody at 900 km/h. So we're designing marks for the map: ping a spot, or set where to move, rally, hold, attack or defend, for your squad or for the whole team. The others answer with ROGER, so you know they've seen it.
 
-![An early sketch of the map with marks for a squad, and the list of them next to it](images/map-marks-sketch.png)
+![A sketch of the map marks in the game: the page beside the map, placing a mark with two clicks, and how marks show on the HUD](images/map-marks-sketch.jpg)
 
-This is only a sketch so far. If you have ideas for it, [open an issue](../../issues) and tell me.
+This is a sketch from our own test version. We haven't settled on the look yet, but it gives you an idea of where it's going. If you have ideas for it, [open an issue](../../issues) and tell me.
 
 ## Which aircraft have multiple crew slots?
 
