@@ -76,7 +76,7 @@ My friends and I are testing this one right now.
 
 **Target calls!** WSOs and copilots will be able to press a button to send a notification to the pilot. It gently pulses their HUD and map to let them know you have targets in your sights.
 
-![The pilot's view during a target call: magenta brackets around both called targets, and rings around them on the map](images/target-call.png)
+![What the pilot sees during a target call: magenta brackets pulse around both called targets, and rings open around them on the map](images/target-call-pulse.png)
 
 **Keybinds!** We are adding a full list of the mod's keys, with the ability to rebind every single one in one menu. So when you land in the game, press **F1** and you can rebind any and all of them. We are also adding an import/export setup, so you can save your keybinds for later if you want, or share them with your friends.
 
