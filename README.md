@@ -69,9 +69,14 @@ This is what we're working on right now. There are no dates, because I'd just be
 
 ### Up first: 1.1.0
 My friends and I are testing this one right now.
-- **Squads!** This is tied into the radio system, but effectively it works like joining an actual squad in something like Hell Let Loose or Squad. You get a radio channel for just your group and a designation that goes in front of your name on the radio, like TACO 2. You can lock the squad so people have to request to join.
-- **Target calls!** WSOs and copilots will be able to press a button to send a notification to the pilot. It gently pulses their HUD and map to let them know you have targets in your sights.
-- **Keybinds!** We are adding a full list of the mod's keys, with the ability to rebind every single one in one menu. So when you land in the game, press **F1** and you can rebind any and all of them. We are also adding an import/export setup, so you can save your keybinds for later if you want, or share them with your friends.
+
+**Squads!** This is tied into the radio system, but effectively it works like joining an actual squad in something like Hell Let Loose or Squad. You get a radio channel for just your group and a designation that goes in front of your name on the radio, like TACO 2. You can lock the squad so people have to request to join.
+
+![The radio with a squad called TACO: its members with their callsigns, the other teammates, and squads to join](images/squads.png)
+
+**Target calls!** WSOs and copilots will be able to press a button to send a notification to the pilot. It gently pulses their HUD and map to let them know you have targets in your sights.
+
+**Keybinds!** We are adding a full list of the mod's keys, with the ability to rebind every single one in one menu. So when you land in the game, press **F1** and you can rebind any and all of them. We are also adding an import/export setup, so you can save your keybinds for later if you want, or share them with your friends.
 
 ![The keybinds menu on F1: every key of the mod, with buttons to reset, export and import them](images/keybinds.png)
 
